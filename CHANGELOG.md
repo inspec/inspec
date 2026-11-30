@@ -1,16 +1,17 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 5.24.28 -->
-## [v5.24.28](https://github.com/inspec/inspec/tree/v5.24.28) (2026-11-27)
+<!-- latest_release 5.24.29 -->
+## [v5.24.29](https://github.com/inspec/inspec/tree/v5.24.29) (2026-11-30)
 
 #### Merged Pull Requests
-- Updating FFI-Yajl, and mixlib-log support [#8036](https://github.com/inspec/inspec/pull/8036) ([johnmccrae](https://github.com/johnmccrae))
+- fix: CHEF-37565 - Handle dynamic control IDs in AST parser [#8040](https://github.com/inspec/inspec/pull/8040) ([mohan-progress](https://github.com/mohan-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=5.24.24 -->
 ### Changes since 5.24.24 release
 
 #### Merged Pull Requests
+- fix: CHEF-37565 - Handle dynamic control IDs in AST parser [#8040](https://github.com/inspec/inspec/pull/8040) ([mohan-progress](https://github.com/mohan-progress)) <!-- 5.24.29 -->
 - Updating FFI-Yajl, and mixlib-log support [#8036](https://github.com/inspec/inspec/pull/8036) ([johnmccrae](https://github.com/johnmccrae)) <!-- 5.24.28 -->
 - Grype Scan High severity issues [#8037](https://github.com/inspec/inspec/pull/8037) ([johnmccrae](https://github.com/johnmccrae)) <!-- 5.24.27 -->
 - CHEF-44155 Cap tomlrb at &lt;= 2.0.4 to fix duplicate racc in Habitat package [#8033](https://github.com/inspec/inspec/pull/8033) ([mohan-progress](https://github.com/mohan-progress)) <!-- 5.24.26 -->
