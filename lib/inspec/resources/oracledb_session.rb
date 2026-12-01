@@ -165,7 +165,7 @@ module Inspec::Resources
     end
 
     def parse_csv_result(stdout)
-      output = stdout.split("oracle_query_string")[-1].to_s.sub(/\r/, "").strip
+      output = stdout.split("oracle_query_string")[-1].to_s.gsub(/\r/, "").strip
       return [] if output.empty?
 
       # sqlplus (SET MARKUP CSV / quoted output) and sqlcl (set sqlformat csv)
