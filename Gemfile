@@ -10,7 +10,7 @@ gem "inspec", path: "."
 gem "inspec-bin", path: "./inspec-bin"
 
 gem "ffi", ">= 1.17.0", "< 1.18.0"
-
+gem "erb", ">= 4.0.4.1"
 # We have a build issue 2023-11-13 with unf_ext 0.0.9 so we are pinning to 0.0.8.2
 # See https://github.com/knu/ruby-unf_ext/issues/74 https://buildkite.com/chef/inspec-inspec-inspec-5-omnibus-release/builds/22
 gem "unf_ext", "= 0.0.8.2"
