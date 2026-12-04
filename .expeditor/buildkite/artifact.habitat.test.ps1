@@ -7,8 +7,9 @@ $PSDefaultParameterValues['*:ErrorAction']='Stop'
 $ErrorActionPreference = 'Stop'
 $env:CHEF_LICENSE = 'accept-no-persist'
 $env:HAB_LICENSE = 'accept-no-persist'
-$env:HAB_BLDR_CHANNEL = 'base-2025'
-$env:HAB_REFRESH_CHANNEL = 'base-2025'
+$env:HAB_BLDR_CHANNEL = 'base-20261130'
+$env:HAB_REFRESH_CHANNEL = 'base-20261130'
+$env:HAB_FALLBACK_CHANNEL = 'base-2025'
 $Plan = 'inspec'
 
 Write-Host "--- system details"
@@ -28,9 +29,9 @@ function Install-Habitat {
   $ErrorActionPreference = 'Continue'
   # install.ps1 (unlike install.sh) defaults its own download channel to
   # $env:HAB_BLDR_CHANNEL when no -Channel is given. We set HAB_BLDR_CHANNEL to
-  # 'base-2025' above for the later `hab pkg build` step, but packages.chef.io
+  # 'base-20261130' above for the later `hab pkg build` step, but packages.chef.io
   # (used by this installer for x86_64-windows) only mirrors the 'stable'
-  # channel's hab zip, so letting it inherit 'base-2025' 404s. Force 'stable'
+  # channel's hab zip, so letting it inherit 'base-20261130' 404s. Force 'stable'
   # here, independent of HAB_BLDR_CHANNEL, by wrapping the downloaded script in
   # a scriptblock so the -Channel parameter binds correctly.
   Invoke-Expression "& { $((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/habitat-sh/habitat/main/components/hab/install.ps1')) } -Channel 'stable'"
@@ -113,19 +114,15 @@ $env:DO_CHECK=$true; hab pkg build .
 Write-Host "--- Installing $pkg_ident/$pkg_artifact"
 hab pkg install -b $project_root/results/$pkg_artifact
 
-Write-Host "--- Downloading Ruby + DevKit"
-Invoke-WebRequest -Uri "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.1.7-1/rubyinstaller-3.1.7-1-x64.exe" -OutFile "c:/rubyinstaller-devkit-3.1.7-1x64.exe"
-
-Write-Host "--- Installing Ruby + DevKit"
-Start-Process c:\rubyinstaller-devkit-3.1.7-1x64.exe -ArgumentList '/verysilent /allusers /dir=C:\\ruby317' -Wait
-
-Write-Host "--- Cleaning up installation"
-Remove-Item c:\rubyinstaller-devkit-3.1.7-1x64.exe -Force
-
-$Env:Path += ";C:\ruby317\bin;C:\hab\bin"
+$Env:Path += ";C:\hab\bin"
 
 Write-Host "+++ Testing $Plan"
+$rubyVersion = (hab pkg exec ci/inspec ruby -e 'print RUBY_VERSION').Trim()
+if ($rubyVersion -ne '3.4.13') {
+  throw "Expected Ruby 3.4.13 from base-20261130, got $rubyVersion"
+}
+Write-Host "--- Testing with Ruby $rubyVersion from the built Habitat package"
 
 Push-Location $project_root/test/artifact
-rake
+hab pkg exec ci/inspec rake
 If ($lastexitcode -ne 0) { Exit $lastexitcode }

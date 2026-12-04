@@ -21,7 +21,7 @@ git config --global --add safe.directory /workdir
 echo "--- git status for this workdir"
 git status
 
-echo "--- ruby version"
+echo "--- host ruby version"
 ruby -v
 
 export project_root="$(git rev-parse --show-toplevel)"
@@ -30,7 +30,9 @@ echo "The value for project_root is: $project_root"
 export HAB_NONINTERACTIVE=true
 export HAB_NOCOLORING=true
 export HAB_STUDIO_SECRET_HAB_NONINTERACTIVE=true
-export HAB_REFRESH_CHANNEL="base-2025"
+export HAB_BLDR_CHANNEL="base-20261130"
+export HAB_REFRESH_CHANNEL="base-20261130"
+export HAB_FALLBACK_CHANNEL="base-2025"
 
 echo "--- system details"
 uname -a
@@ -91,5 +93,12 @@ PATH="$(hab pkg path ci/inspec)/bin:$PATH"
 export PATH
 echo "PATH is $PATH"
 
+ruby_version="$(hab pkg exec ci/inspec ruby -e 'print RUBY_VERSION')"
+if [ "$ruby_version" != "3.4.13" ]; then
+    echo "Expected Ruby 3.4.13 from base-20261130, got $ruby_version" >&2
+    exit 1
+fi
+echo "--- Testing with Ruby $ruby_version from the built Habitat package"
+
 pushd "$project_root/test/artifact"
-rake
+hab pkg exec ci/inspec rake
