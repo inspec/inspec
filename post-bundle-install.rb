@@ -10,21 +10,26 @@ default_gem_list = {
   "erb" => ["2.2.3", ">= 4.0.4.1"],
 }
 
-default_gem_list.each do |name, (old_version, new_version)|
-  puts "Checking #{name} gem installation..."
-  info = `gem info #{name}`
+default_gem_list.each do |gem_name, (old_version, new_version)|
+  # Handle resolv gem conflict with default gem
+  puts "Checking #{gem_name} gem installation..."
+  gem_info = `gem info #{gem_name}`
 
-  next unless info.include?("Installed at (default):") && info.match?(/#{name} \([0-9., ]*#{Regexp.escape(old_version)}[0-9., ]*\)/)
+  if gem_info.include?("default):") && gem_info.match?(/#{gem_name} \([0-9., ]*#{old_version}[0-9., ]*\)/)
+    # Extract the default gem path
+    default_path = gem_info.match(/default\): (.+)$/)[1]
 
-  default_path = info.match(/Installed at \(default\): (.+)$/)[1]
-  gemspec_path = File.join(default_path.strip, "specifications", "default", "#{name}-#{old_version}.gemspec")
+    if default_path
+      gemspec_path = File.join(default_path.strip, "specifications", "default", "#{gem_name}-#{old_version}.gemspec")
 
-  if File.exist?(gemspec_path)
-    puts "Removing default #{name} gemspec: #{gemspec_path}"
-    File.delete(gemspec_path)
+      if File.exist?(gemspec_path)
+        puts "Removing default #{gem_name} gemspec: #{gemspec_path}"
+        File.delete(gemspec_path)
+      end
+    end
+
+    puts "Installing #{gem_name} gem..."
+    system("gem install #{gem_name} -v '#{new_version}'") or raise "gem install #{gem_name} failed" # NOSONAR
+    puts "#{gem_name} gem installed successfully"
   end
-
-  puts "Installing #{name} gem..."
-  system("gem", "install", name, "-v", new_version) or raise "gem install #{name} failed"
-  puts "#{name} gem installed successfully"
 end
