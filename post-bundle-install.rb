@@ -4,24 +4,27 @@ gem_home = Gem.paths.home
 
 puts "fixing bundle installed gems in #{gem_home}"
 
-# Handle resolv gem conflict with default ruby gem
-puts "Checking resolv gem installation..."
-resolv_info = `gem info resolv`
+# default gem => [default version to remove, version to install]
+default_gem_list = {
+  "resolv" => ["0.2.1", "0.2.3"],
+  "erb" => ["2.2.3", ">= 4.0.4.1"],
+}
 
-if resolv_info.include?("Installed at (default):") && resolv_info.include?("resolv (0.2.1)")
-  # Extract the default gem path
-  default_path = resolv_info.match(/Installed at \(default\): (.+)$/)[1]
+default_gem_list.each do |name, (old_version, new_version)|
+  puts "Checking #{name} gem installation..."
+  info = `gem info #{name}`
 
-  if default_path
-    gemspec_path = File.join(default_path.strip, "specifications", "default", "resolv-0.2.1.gemspec")
+  next unless info.include?("Installed at (default):") && info.match?(/#{name} \([0-9., ]*#{Regexp.escape(old_version)}[0-9., ]*\)/)
 
-    if File.exist?(gemspec_path)
-      puts "Removing default resolv gemspec: #{gemspec_path}"
-      File.delete(gemspec_path)
-    end
+  default_path = info.match(/Installed at \(default\): (.+)$/)[1]
+  gemspec_path = File.join(default_path.strip, "specifications", "default", "#{name}-#{old_version}.gemspec")
+
+  if File.exist?(gemspec_path)
+    puts "Removing default #{name} gemspec: #{gemspec_path}"
+    File.delete(gemspec_path)
   end
 
-  puts "Installing resolv gem..."
-  system("gem install resolv -v 0.2.3") or raise "gem install resolv failed"
-  puts "resolv gem installed successfully"
+  puts "Installing #{name} gem..."
+  system("gem", "install", name, "-v", new_version) or raise "gem install #{name} failed"
+  puts "#{name} gem installed successfully"
 end
