@@ -11,7 +11,6 @@ default_gem_list = {
 }
 
 default_gem_list.each do |gem_name, (old_version, new_version)|
-  # Handle resolv gem conflict with default gem
   puts "Checking #{gem_name} gem installation..."
   gem_info = `gem info #{gem_name}`
 
