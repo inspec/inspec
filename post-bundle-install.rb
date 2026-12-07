@@ -6,8 +6,8 @@ puts "fixing bundle installed gems in #{gem_home}"
 
 # default gem => [default version to remove]
 default_gem_list = {
-  "resolv" => ["0.2.1"],
-  "erb" => ["2.2.3"],
+  resolv: "0.2.1",
+  erb: "2.2.3",
 }
 
 default_gem_list.each do |gem_name, version|
