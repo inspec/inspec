@@ -17,6 +17,9 @@ describe "inspec-reporter-html2" do
     it "it should not crash inspec" do
       _(run_result.stderr.gsub("#< CLIXML\r\n", "")).must_be_empty
       _(run_result.exit_status).must_equal 0
+      output = File.read(output_file)
+      _(output).must_include "<h1>Chef InSpec Report</h1>"
+      _(output).must_include '<h2 class="profile_title">Profile InSpec Example Profile (profile)</h2>'
     end
   end
 

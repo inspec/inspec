@@ -333,6 +333,7 @@ GEM
     bson (5.2.0)
     builder (3.3.0)
     byebug (12.0.0)
+    cgi (0.5.2)
     chef-config (18.8.54)
       addressable
       chef-utils (= 18.8.54)
@@ -414,6 +415,8 @@ GEM
       dry-logic (~> 1.4)
       zeitwerk (~> 2.6)
     ed25519 (1.4.0)
+    erb (4.0.4.1)
+      cgi (>= 0.3.3)
     erubi (1.13.1)
     excon (0.112.0)
     faraday (1.10.6)
@@ -852,6 +855,7 @@ PLATFORMS
   arm64-darwin-21
   arm64-darwin-23
   arm64-darwin-24
+  arm64-darwin-25
   x64-mingw-ucrt
   x86_64-darwin-23
   x86_64-linux
@@ -864,6 +868,7 @@ DEPENDENCIES
   concurrent-ruby
   connection_pool (>= 2.5, < 3.0)
   ed25519
+  erb (~> 4.0.4, >= 4.0.4.1)
   ffi (>= 1.17.0, < 1.18.0)
   inquirer
   inspec!

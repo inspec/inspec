@@ -100,6 +100,25 @@ class InspecPlugins::Habitat::ProfileTest < Minitest::Test
     end
   end
 
+  def test_setup_renders_habitat_plan
+    profile = OpenStruct.new(
+      root_path: @tmpdir,
+      name: "test-profile",
+      version: "1.2.3",
+      metadata: OpenStruct.new(params: { license: "Apache-2.0" })
+    )
+
+    @hab_profile.stub :read_habitat_config, { "origin" => "test-origin" } do
+      @hab_profile.setup(profile)
+    end
+
+    plan = File.read(File.join(@tmpdir, "habitat", "plan.sh"))
+    assert_includes plan, "pkg_name=inspec-profile-test-profile"
+    assert_includes plan, "pkg_version=1.2.3"
+    assert_includes plan, "pkg_origin=test-origin"
+    assert_includes plan, "pkg_license='Apache-2.0'"
+  end
+
   def test_upload_raises_if_no_habitat_auth_token_is_found
     @hab_profile.stub :read_habitat_config, {} do
       assert_raises(SystemExit) { @hab_profile.upload }
