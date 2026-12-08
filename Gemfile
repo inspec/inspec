@@ -12,7 +12,7 @@ gem "inspec-bin", path: "./inspec-bin"
 gem "ffi", ">= 1.17.0", "< 1.18.0"
 # CVE-2026-41316 (CVSS 8.1): ERB @_init deserialization guard bypass via def_method/def_module/def_class.
 # Versions <= 6.0.3 are affected. Fixed in 4.0.3.1, 4.0.4.1, 6.0.1.1, and 6.0.4.
-gem "erb", ">= 4.0.4.1"
+gem "erb", "~> 4.0.4", ">= 4.0.4.1"
 # We have a build issue 2023-11-13 with unf_ext 0.0.9 so we are pinning to 0.0.8.2
 # See https://github.com/knu/ruby-unf_ext/issues/74 https://buildkite.com/chef/inspec-inspec-inspec-5-omnibus-release/builds/22
 gem "unf_ext", "= 0.0.8.2"

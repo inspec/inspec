@@ -868,7 +868,7 @@ DEPENDENCIES
   concurrent-ruby
   connection_pool (>= 2.5, < 3.0)
   ed25519
-  erb (>= 4.0.4.1)
+  erb (~> 4.0.4, >= 4.0.4.1)
   ffi (>= 1.17.0, < 1.18.0)
   inquirer
   inspec!
