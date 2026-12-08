@@ -1,9 +1,10 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release unreleased -->
-## Unreleased
+<!-- latest_release 5.24.30 -->
+## [v5.24.30](https://github.com/inspec/inspec/tree/v5.24.30) (2026-12-08)
 
 #### Merged Pull Requests
+- chore: Pin erb gem to &gt;= 4.0.4.1 [#8047](https://github.com/inspec/inspec/pull/8047) ([chandra-progress](https://github.com/chandra-progress))
 - chore: update Omnibus submodule [#8049](https://github.com/inspec/inspec/pull/8049) ([Vasu1105](https://github.com/Vasu1105))
 <!-- latest_release -->
 
@@ -11,6 +12,7 @@
 ### Changes since 5.24.24 release
 
 #### Merged Pull Requests
+- chore: Pin erb gem to &gt;= 4.0.4.1 [#8047](https://github.com/inspec/inspec/pull/8047) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.30 -->
 - chore: update Omnibus submodule [#8049](https://github.com/inspec/inspec/pull/8049) ([Vasu1105](https://github.com/Vasu1105)) <!-- 5.24.29 -->
 - fix: CHEF-37565 - Handle dynamic control IDs in AST parser [#8040](https://github.com/inspec/inspec/pull/8040) ([mohan-progress](https://github.com/mohan-progress)) <!-- 5.24.29 -->
 - Updating FFI-Yajl, and mixlib-log support [#8036](https://github.com/inspec/inspec/pull/8036) ([johnmccrae](https://github.com/johnmccrae)) <!-- 5.24.28 -->
