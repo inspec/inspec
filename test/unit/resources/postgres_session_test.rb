@@ -114,6 +114,36 @@ describe "Inspec::Resources::PostgresSession" do
     _(query.output).must_match(/must be owner of table accounts/)
   end
 
+  it "exposes the exit status of a successful query" do
+    resource = quick_resource(:postgres_session, :linux, "postgres", "postgres", "localhost", 5432) do |cmd, opts|
+      cmd.strip!
+      case cmd
+      when ("psql -d postgresql://postgres:postgres@localhost:5432/mydatabase -A -t -w -c Select\\ 5\\;") then
+        result(nil, nil, 0)
+      else
+        raise cmd.inspect
+      end
+    end
+
+    query = resource.query("Select 5;", ["mydatabase"])
+    _(query.exit_status).must_equal 0
+  end
+
+  it "exposes the exit status of a query that returns an error" do
+    resource = quick_resource(:postgres_session, :linux, "postgres", "postgres", "localhost", 5432) do |cmd, opts|
+      cmd.strip!
+      case cmd
+      when ("psql -d postgresql://postgres:postgres@localhost:5432/mydatabase -A -t -w -c DROP\\ TABLE\\ accounts\\;") then
+        result(nil, "test/fixtures/cmd/psql-query-error", 1)
+      else
+        raise cmd.inspect
+      end
+    end
+
+    query = resource.query("DROP TABLE accounts;", ["mydatabase"])
+    _(query.exit_status).must_equal 1
+  end
+
   it "fails when no connection established on Windows" do
     resource = quick_resource(:postgres_session, :windows, "postgres", "postgres", "localhost", 5432) do |cmd, opts|
       cmd.strip!
