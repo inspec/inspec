@@ -37,7 +37,7 @@ PATH
       train-core (~> 3.16, >= 3.16.1)
       tty-prompt (~> 0.17)
       tty-table (~> 0.10)
-      uri (>= 0.12.5, < 1.1.2)
+      uri (>= 0.12.5, <= 1.1.2)
 
 PATH
   remote: inspec-bin
