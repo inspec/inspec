@@ -48,6 +48,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "parslet",                  ">= 1.5", "< 3.0" # Pinned < 2.0, see #5389
   spec.add_dependency "semverse",                 "~> 3.0"
   spec.add_dependency "multipart-post",           "~> 2.0"
+  spec.add_dependency "uri",                      ">= 0.12.5", "< 1.1.2" # used directly and by net-http; forces a version past the Ruby 3.1 default (0.12.4)
 
   # cookstyle support for inspec check
   # This was initially included in 'inspec.gemspec' to keep 'chef-client' lightweight.
