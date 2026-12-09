@@ -37,7 +37,7 @@ PATH
       train-core (~> 3.16, >= 3.16.1)
       tty-prompt (~> 0.17)
       tty-table (~> 0.10)
-      uri (>= 0.12.5, < 2.0)
+      uri (>= 0.12.5, < 1.1.2)
 
 PATH
   remote: inspec-bin
@@ -840,7 +840,7 @@ GEM
     unf_ext (0.0.8.2-x64-mingw-ucrt)
     unicode-display_width (2.6.0)
     unicode_utils (1.4.0)
-    uri (1.1.2)
+    uri (1.1.1)
     webmock (3.26.1)
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
