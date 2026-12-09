@@ -1,17 +1,17 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 5.24.30 -->
-## [v5.24.30](https://github.com/inspec/inspec/tree/v5.24.30) (2026-12-08)
+<!-- latest_release 5.24.31 -->
+## [v5.24.31](https://github.com/inspec/inspec/tree/v5.24.31) (2026-12-09)
 
 #### Merged Pull Requests
-- chore: Pin erb gem to &gt;= 4.0.4.1 [#8047](https://github.com/inspec/inspec/pull/8047) ([chandra-progress](https://github.com/chandra-progress))
-- chore: update Omnibus submodule [#8049](https://github.com/inspec/inspec/pull/8049) ([Vasu1105](https://github.com/Vasu1105))
+- fix: CHEF-46314 - Upgrade uri gem from 0.12.4 to 0.12.5 [#8055](https://github.com/inspec/inspec/pull/8055) ([chandra-progress](https://github.com/chandra-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=5.24.24 -->
 ### Changes since 5.24.24 release
 
 #### Merged Pull Requests
+- fix: CHEF-46314 - Upgrade uri gem from 0.12.4 to 0.12.5 [#8055](https://github.com/inspec/inspec/pull/8055) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.31 -->
 - chore: Pin erb gem to &gt;= 4.0.4.1 [#8047](https://github.com/inspec/inspec/pull/8047) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.30 -->
 - chore: update Omnibus submodule [#8049](https://github.com/inspec/inspec/pull/8049) ([Vasu1105](https://github.com/Vasu1105)) <!-- 5.24.29 -->
 - fix: CHEF-37565 - Handle dynamic control IDs in AST parser [#8040](https://github.com/inspec/inspec/pull/8040) ([mohan-progress](https://github.com/mohan-progress)) <!-- 5.24.29 -->
