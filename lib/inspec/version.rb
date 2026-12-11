@@ -1,3 +1,3 @@
 module Inspec
-  VERSION = "5.24.31".freeze
+  VERSION = "5.24.32".freeze
 end
