@@ -88,7 +88,7 @@ module Inspec::Resources
     end
   end
 
-  # implements an info method and returns all ip adresses and protocols for
+  # implements an info method and returns all ip addresses and protocols for
   # each port
   # [{
   #   'port' => 22,
