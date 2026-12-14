@@ -1,16 +1,17 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release 5.24.33 -->
-## [v5.24.33](https://github.com/inspec/inspec/tree/v5.24.33) (2026-12-14)
+<!-- latest_release 5.24.34 -->
+## [v5.24.34](https://github.com/inspec/inspec/tree/v5.24.34) (2026-12-14)
 
 #### Merged Pull Requests
-- chore: update train and train-core dependencies (Gemfile.lock) [#8056](https://github.com/inspec/inspec/pull/8056) ([chandra-progress](https://github.com/chandra-progress))
+- Backport #8054: Populate exit_status on postgres_session query results [#8064](https://github.com/inspec/inspec/pull/8064) ([chandra-progress](https://github.com/chandra-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=5.24.24 -->
 ### Changes since 5.24.24 release
 
 #### Merged Pull Requests
+- Backport #8054: Populate exit_status on postgres_session query results [#8064](https://github.com/inspec/inspec/pull/8064) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.34 -->
 - chore: update train and train-core dependencies (Gemfile.lock) [#8056](https://github.com/inspec/inspec/pull/8056) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.33 -->
 - chore: Remove stray lint_roller Gemfile.lock in Habitat builds (inspec-5) [#8061](https://github.com/inspec/inspec/pull/8061) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.32 -->
 - fix: CHEF-46314 - Upgrade uri gem from 0.12.4 to 0.12.5 [#8055](https://github.com/inspec/inspec/pull/8055) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.31 -->
