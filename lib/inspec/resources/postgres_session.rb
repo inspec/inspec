@@ -9,6 +9,7 @@ module Inspec::Resources
     def initialize(raw, desc, exit_status)
       @output = raw
       @desc = desc
+      @exit_status = exit_status
     end
 
     def lines
