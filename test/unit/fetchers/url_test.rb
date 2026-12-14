@@ -96,6 +96,14 @@ describe Inspec::Fetcher::Url do
       _(res.resolved_source).must_equal({ url: "https://github.com/hardening-io/tests-os-hardening/archive/2.0.tar.gz", sha256: expected_shasum })
     end
 
+    it "resolves a github branch url with hyphens" do
+      github = "https://github.com/hardening-io/tests-os-hardening/tree/my-feature-branch"
+      res = Inspec::Fetcher::Url.resolve(github)
+      res.expects(:open).returns(mock_open)
+      _(res).wont_be_nil
+      _(res.resolved_source).must_equal({ url: "https://github.com/hardening-io/tests-os-hardening/archive/my-feature-branch.tar.gz", sha256: expected_shasum })
+    end
+
     it "resolves a github commit url" do
       github = "https://github.com/hardening-io/tests-os-hardening/tree/48bd4388ddffde68badd83aefa654e7af3231876"
       res = Inspec::Fetcher::Url.resolve(github)
