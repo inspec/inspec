@@ -62,15 +62,7 @@ jobs:
           hab license accept
           hab origin key download $HAB_ORIGIN
           hab origin key download --auth $HAB_AUTH_TOKEN --secret $HAB_ORIGIN
-          sudo env \
-            HAB_LICENSE="$HAB_LICENSE" \
-            CHEF_LICENSE="$CHEF_LICENSE" \
-            HAB_NONINTERACTIVE="$HAB_NONINTERACTIVE" \
-            HAB_ORIGIN="$HAB_ORIGIN" \
-            HAB_CACHE_KEY_PATH="$HOME/.hab/cache/keys" \
-            HAB_REFRESH_CHANNEL="$HAB_REFRESH_CHANNEL" \
-            HAB_BLDR_CHANNEL="$HAB_BLDR_CHANNEL" \
-            bash -c 'IFS= read -r HAB_AUTH_TOKEN; export HAB_AUTH_TOKEN; exec hab pkg build .' <<< "$HAB_AUTH_TOKEN"
+          hab pkg build .
           source results/last_build.env
           hab pkg upload --auth $HAB_AUTH_TOKEN results/$pkg_artifact --channel LTS-2024-current
           echo "--- push complete!!"
