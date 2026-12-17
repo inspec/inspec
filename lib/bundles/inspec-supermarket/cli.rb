@@ -75,7 +75,11 @@ module Supermarket
       end
 
       # load details for the specific profile
-      info = Supermarket::API.info(profile)
+      info = if o["supermarket_url"]
+               Supermarket::API.info(profile, o["supermarket_url"])
+             else
+               Supermarket::API.info(profile)
+             end
       puts "#{mark_text("name: ")}  #{info["slug"]}"
       puts "#{mark_text("owner:")}  #{info["owner"]}"
       puts "#{mark_text("url:  ")}  #{info["source_url"]}"
