@@ -1,11 +1,11 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 
-<!-- latest_release 7.3.8 -->
-## [v7.3.8](https://github.com/inspec/inspec/tree/v7.3.8) (2026-12-14)
+<!-- latest_release 7.3.9 -->
+## [v7.3.9](https://github.com/inspec/inspec/tree/v7.3.9) (2026-12-29)
 
 #### Merged Pull Requests
-- Allow hyphens in GitHub branch names in the URL fetcher [#8060](https://github.com/inspec/inspec/pull/8060) ([vjuux](https://github.com/vjuux))
+- Pass --supermarket_url to Supermarket::API.info in inspec supermarket info [#8069](https://github.com/inspec/inspec/pull/8069) ([jaipatel11x](https://github.com/jaipatel11x))
 <!-- latest_release -->
 
 ## [v6.4.48](https://github.com/inspec/inspec/tree/v6.4.48) (2023-08-22)
@@ -38,6 +38,7 @@
 ### Changes since 7.3.4 release
 
 #### Merged Pull Requests
+- Pass --supermarket_url to Supermarket::API.info in inspec supermarket info [#8069](https://github.com/inspec/inspec/pull/8069) ([jaipatel11x](https://github.com/jaipatel11x)) <!-- 7.3.9 -->
 - Allow hyphens in GitHub branch names in the URL fetcher [#8060](https://github.com/inspec/inspec/pull/8060) ([vjuux](https://github.com/vjuux)) <!-- 7.3.8 -->
 - Populate exit_status on postgres_session query results [#8054](https://github.com/inspec/inspec/pull/8054) ([wdower](https://github.com/wdower)) <!-- 7.3.7 -->
 - fix: CHEF-37565 - Handle dynamic control IDs in AST parser [#8034](https://github.com/inspec/inspec/pull/8034) ([mohan-progress](https://github.com/mohan-progress)) <!-- 7.3.6 -->
