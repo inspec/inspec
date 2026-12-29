@@ -1,9 +1,10 @@
 # Change Log
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
-<!-- latest_release unreleased -->
-## Unreleased
+<!-- latest_release 5.24.35 -->
+## [v5.24.35](https://github.com/inspec/inspec/tree/v5.24.35) (2026-12-29)
 
 #### Merged Pull Requests
+- Update NOTICE file for InSpec 5.24.35 [#8071](https://github.com/inspec/inspec/pull/8071) ([chandra-progress](https://github.com/chandra-progress))
 - chore: update omnibus submodule [#8068](https://github.com/inspec/inspec/pull/8068) ([chandra-progress](https://github.com/chandra-progress))
 <!-- latest_release -->
 
@@ -11,6 +12,7 @@
 ### Changes since 5.24.24 release
 
 #### Merged Pull Requests
+- Update NOTICE file for InSpec 5.24.35 [#8071](https://github.com/inspec/inspec/pull/8071) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.35 -->
 - chore: update omnibus submodule [#8068](https://github.com/inspec/inspec/pull/8068) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.34 -->
 - Backport #8054: Populate exit_status on postgres_session query results [#8064](https://github.com/inspec/inspec/pull/8064) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.34 -->
 - chore: update train and train-core dependencies (Gemfile.lock) [#8056](https://github.com/inspec/inspec/pull/8056) ([chandra-progress](https://github.com/chandra-progress)) <!-- 5.24.33 -->
